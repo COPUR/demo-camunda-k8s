@@ -10,7 +10,7 @@ description = 'demo-camunda-k8s - TR FAST P2 workers and provider simulators for
 ext {
     springBootVersion = '4.1.1'
     camundaVersion = '8.10.4'
-    archunitVersion = '1.4.1'
+    archunitVersion = '1.4.2'
 }
 
 allprojects {
@@ -28,7 +28,7 @@ subprojects {
 
     java {
         toolchain {
-            languageVersion = JavaLanguageVersion.of(23)
+            languageVersion = JavaLanguageVersion.of(26)
         }
     }
 
