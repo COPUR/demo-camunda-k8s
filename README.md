@@ -65,7 +65,7 @@ Durum kontrolü: `./status.sh`. Her şeyi silmek için: `./uninstall.sh`.
 | Boş disk ≈ 10 GB | Camunda imajları ve derleme önbelleği | `docker system df` |
 | Windows'ta **WSL 2** (Ubuntu) | Betikler bash; Git Bash yol dönüştürmesi `docker run -v` bağlamalarını bozar | Docker Desktop > Settings > Resources > WSL integration açık; depoyu WSL içinde (`~/`) klonlayın |
 
-**JDK veya Gradle gerekmez:** uygulama imajı Docker içinde JDK 23 ile derlenir ve test edilir; `keytool` da
+**JDK veya Gradle gerekmez:** uygulama imajı Docker içinde JDK 26 ile derlenir ve test edilir; `keytool` da
 çalışma zamanı imajının içinde koşar.
 
 Kümede başka iş yükleri belleğin büyük kısmını istiyorsa pod'lar `Pending` kalabilir; `install.sh` bunu uyarı
@@ -204,7 +204,7 @@ flowchart TD
   B -- eksik --> X([Hata: eksik olan ve kurulum yolu])
   B -- tamam --> C[Küme seçimi<br/>yerel olmayan API sunucusu reddedilir]
   C --> D[Helm şeması indir, sha256 doğrula]
-  D --> E[docker build: JDK 23 ile derle + birim testleri]
+  D --> E[docker build: JDK 26 ile derle + birim testleri]
   E --> F{Node bir container mı?}
   F -- "evet (kind modu)" --> F1[docker save → ctr images import]
   F -- minikube --> F2[minikube image load]
@@ -236,7 +236,7 @@ sequenceDiagram
   P->>S: ./install.sh
   S->>D: docker info (bellek, CPU)
   S->>K: kubeconfig --minify (yalnız yerel)
-  S->>D: docker build -f app/Dockerfile (JDK 23, test)
+  S->>D: docker build -f app/Dockerfile (JDK 26, test)
   S->>D: docker save | ctr import (node)
   S->>K: Secrets, TLS, ConfigMaps
   S->>K: postgres, keycloak, NetworkPolicy

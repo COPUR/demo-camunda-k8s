@@ -1,7 +1,7 @@
 # The demo's one application image, built entirely inside Docker: no JDK or Gradle is needed on the host.
 # Build context = the repository root (install.sh: docker build -f app/Dockerfile .), so the tests can read
-# sample-data/. Stage 1 compiles and tests the modules with JDK 23; stage 2 is the runtime JRE only.
-FROM eclipse-temurin:23-jdk@sha256:83177670e43c17769a5402a60601545318e45e63adf634fb5022340e516cded4 AS build
+# sample-data/. Stage 1 compiles and tests the modules with JDK 26; stage 2 is the runtime JRE only.
+FROM eclipse-temurin:26-jdk AS build
 WORKDIR /src
 # Behind a TLS-inspecting proxy, install.sh copies DEMO_BUILD_CA to .build-ca.crt (empty otherwise); every
 # certificate in it is trusted by this build stage only, for downloading Gradle and dependencies.
@@ -22,7 +22,7 @@ ARG SKIP_TESTS=false
 RUN if [ "$SKIP_TESTS" = "true" ]; then ./gradlew --no-daemon -q :payments-demo:bootJar; \
     else ./gradlew --no-daemon -q test :payments-demo:bootJar; fi
 
-FROM eclipse-temurin:23-jre@sha256:4972459272d4050ab14700677ac7a7511194f1d9ed333b95e886c3c8c80dedae
+FROM eclipse-temurin:26-jre
 WORKDIR /app
 COPY --from=build /src/app/payments-demo/build/libs/payments-demo.jar /app/payments-demo.jar
 USER 10001:10001
