@@ -1,6 +1,6 @@
 name: ci
-# Lint only; nothing here reaches a cluster. Never set the CI_RUNNER variable if this repository is made public:
-# fork pull requests would then run on that self-hosted machine.
+# Lint only; nothing here reaches a cluster. Public repositories run on free GitHub-hosted ubuntu-latest;
+# private repositories restore the free self-hosted runner (label copur-free). Never a paid runner.
 on:
   pull_request:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   lint:
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","copur-free"]') || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
@@ -39,3 +39,5 @@ jobs:
           curl -sSfL -o chart.tgz "$url"
           echo "$sha  chart.tgz" | sha256sum -c -
           helm template camunda chart.tgz -n bpo-demo-ms -f helm/values-camunda.yaml > /dev/null
+      - name: CI runner visibility Cucumber & unit guardrail tests
+        run: python3 -m unittest discover -s tests -v
